@@ -1,0 +1,749 @@
+{% comment %}
+  Section: Best Sellers
+  File: sections/best-sellers.liquid
+{% endcomment %}
+
+{%- style -%}
+
+  /* ============================================
+     BEST SELLERS SECTION
+  ============================================ */
+
+  .bs {
+    padding: 64px 0;
+    background: #fff;
+  }
+
+  .bs__container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* Header */
+  .bs__label {
+    display: block;
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 6px;
+  }
+
+  .bs__title {
+    font-size: 44px;
+    font-weight: 700;
+    color: #111;
+    margin: 0 0 40px;
+    line-height: 1.1;
+  }
+
+  /* Body: 2-col grid */
+  .bs__body {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    border: 1px solid #e8e8e8;
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 520px;
+  }
+
+  /* ── LEFT: collection list ── */
+  .bs__tabs {
+    border-right: 1px solid #e8e8e8;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bs__tab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 26px 28px;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #e8e8e8;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s;
+  }
+
+  .bs__tab:last-child {
+    border-bottom: none;
+  }
+
+  .bs__tab:hover:not(.bs__tab--active) {
+    background: #fafafa;
+  }
+
+  .bs__tab--active {
+    pointer-events: none;
+    cursor: default;
+  }
+
+  .bs__tab-name {
+    font-size: 17px;
+    font-weight: 400;
+    color: #c0c0c0;
+    transition: color 0.15s, font-weight 0.15s;
+    line-height: 1.3;
+  }
+
+  .bs__tab--active .bs__tab-name {
+    font-weight: 700;
+    color: #111;
+  }
+
+  .bs__tab-arrow {
+    flex-shrink: 0;
+    color: #ddd;
+    transition: color 0.15s;
+    line-height: 0;
+  }
+
+  .bs__tab--active .bs__tab-arrow {
+    color: #111;
+  }
+
+  /* ── RIGHT: product panels ── */
+  .bs__panels {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bs__panel {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .bs__panel--active {
+    display: flex;
+  }
+
+  /* Image area */
+  .bs__img-wrap {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    background: #f5f5f5;
+    min-height: 360px;
+  }
+
+  .bs__img-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .bs__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .bs__placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bs__placeholder svg {
+    width: 90px;
+    height: 90px;
+    opacity: 0.18;
+  }
+
+  /* Tags — top left of image */
+  .bs__tags {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 2;
+  }
+
+  .bs__tag {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 5px;
+    background: #111;
+    color: #fff;
+    line-height: 1.6;
+  }
+
+  .bs__tag--sale {
+    background: #d32f2f;
+  }
+
+  /* Action buttons — top right of image */
+  .bs__btns {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 2;
+  }
+
+  .bs__btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.12s;
+    padding: 0;
+  }
+
+  .bs__btn:hover {
+    background: #111;
+    border-color: #111;
+    transform: scale(1.07);
+  }
+
+  .bs__btn:hover svg {
+    stroke: #fff;
+  }
+
+  .bs__btn svg {
+    width: 17px;
+    height: 17px;
+    stroke: #222;
+    fill: none;
+    stroke-width: 1.7;
+    transition: stroke 0.15s;
+    pointer-events: none;
+    display: block;
+  }
+
+  .bs__btn:disabled {
+    opacity: 0.3;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+
+  /* Info bar — bottom of panel */
+  .bs__info {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 22px;
+    border-top: 1px solid #f0f0f0;
+    background: #fff;
+  }
+
+  .bs__product-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: #111;
+    text-decoration: none;
+    line-height: 1.3;
+  }
+
+  .bs__product-link:hover {
+    text-decoration: underline;
+  }
+
+  .bs__price {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .bs__price--sale {
+    color: #d32f2f;
+  }
+
+  .bs__price--regular {
+    color: #111;
+  }
+
+  .bs__price s {
+    color: #bbb;
+    font-weight: 400;
+    font-size: 12px;
+    margin-left: 5px;
+    text-decoration: line-through;
+  }
+
+  /* ── POPUP ── */
+  .bs-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 9000;
+  }
+
+  .bs-overlay--open {
+    display: block;
+    animation: bsFadeIn 0.2s ease;
+  }
+
+  .bs-popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 450px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 40px 36px 32px;
+    z-index: 9001;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.14);
+  }
+
+  .bs-popup--open {
+    display: block;
+    animation: bsSlideIn 0.22s ease;
+  }
+
+  .bs-popup__close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    line-height: 0;
+    color: #aaa;
+    transition: color 0.15s;
+  }
+
+  .bs-popup__close:hover { color: #111; }
+
+  .bs-popup__close svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .bs-popup__icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #fef2f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .bs-popup__icon svg {
+    width: 22px;
+    height: 22px;
+    stroke: #d32f2f;
+    fill: none;
+    stroke-width: 1.8;
+  }
+
+  .bs-popup__text {
+    font-size: 15px;
+    color: #111;
+    line-height: 1.6;
+  }
+
+  .bs-popup__text strong {
+    font-weight: 700;
+  }
+
+  @keyframes bsFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes bsSlideIn {
+    from { opacity: 0; transform: translate(-50%, -46%); }
+    to   { opacity: 1; transform: translate(-50%, -50%); }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 767px) {
+    .bs { padding: 40px 0; }
+
+    .bs__container { padding: 0 16px; }
+
+    .bs__title { font-size: 30px; margin-bottom: 28px; }
+
+    .bs__body {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+
+    .bs__tabs {
+      border-right: none;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    .bs__tab { padding: 20px 20px; }
+
+    .bs__tab-name { font-size: 16px; }
+
+    .bs__img-wrap { min-height: 300px; }
+
+    .bs__placeholder { min-height: 300px; }
+
+    .bs__info {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 14px 16px;
+    }
+  }
+
+{%- endstyle -%}
+
+<section class="bs" id="bs-{{ section.id }}">
+  <div class="bs__container">
+
+    <div class="bs__header">
+      {%- if section.settings.label != blank -%}
+        <span class="bs__label">{{ section.settings.label }}</span>
+      {%- endif -%}
+      {%- if section.settings.title != blank -%}
+        <h2 class="bs__title">{{ section.settings.title }}</h2>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="bs__body">
+
+        {%- comment %} LEFT: tab buttons {%- endcomment -%}
+        <div class="bs__tabs" role="tablist">
+          {%- for block in section.blocks -%}
+            {%- assign collection = block.settings.collection -%}
+            {%- assign tab_label = block.settings.collection_title | default: collection.title | default: 'Collection' -%}
+            <button
+              class="bs__tab{% if forloop.first %} bs__tab--active{% endif %}"
+              role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-controls="bs-panel-{{ section.id }}-{{ forloop.index }}"
+              data-bs-index="{{ forloop.index }}"
+              {{ block.shopify_attributes }}
+            >
+              <span class="bs__tab-name">{{ tab_label }}</span>
+              <span class="bs__tab-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M6.75 4.5L11.25 9L6.75 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+          {%- endfor -%}
+        </div>
+
+        {%- comment %} RIGHT: product panels {%- endcomment -%}
+        <div class="bs__panels">
+          {%- for block in section.blocks -%}
+            {%- assign collection = block.settings.collection -%}
+            {%- assign tab_label = block.settings.collection_title | default: collection.title | default: 'Collection' -%}
+
+            {%- comment %} Pick product: override > collection first > nil {%- endcomment -%}
+            {%- if block.settings.product != blank -%}
+              {%- assign product = block.settings.product -%}
+            {%- elsif collection != blank and collection.products.first != blank -%}
+              {%- assign product = collection.products.first -%}
+            {%- else -%}
+              {%- assign product = nil -%}
+            {%- endif -%}
+
+            {%- assign first_variant = product.variants.first -%}
+            {%- assign sold_out = false -%}
+            {%- if product != nil -%}
+              {%- unless product.available -%}{%- assign sold_out = true -%}{%- endunless -%}
+            {%- endif -%}
+
+            <div
+              class="bs__panel{% if forloop.first %} bs__panel--active{% endif %}"
+              id="bs-panel-{{ section.id }}-{{ forloop.index }}"
+              role="tabpanel"
+              data-bs-index="{{ forloop.index }}"
+              data-bs-product="{{ product.title | escape }}"
+            >
+
+              {%- comment %} Image area {%- endcomment -%}
+              <div class="bs__img-wrap">
+
+                {%- if product != nil and product.featured_image != blank -%}
+                  <a href="{{ product.url }}" class="bs__img-link" tabindex="-1" aria-hidden="true">
+                    <picture>
+                      <source
+                        media="(max-width: 767px)"
+                        srcset="
+                          {{ product.featured_image | image_url: width: 480 }} 1x,
+                          {{ product.featured_image | image_url: width: 960 }} 2x
+                        "
+                      >
+                      <img
+                        class="bs__img"
+                        src="{{ product.featured_image | image_url: width: 860 }}"
+                        srcset="
+                          {{ product.featured_image | image_url: width: 860 }} 1x,
+                          {{ product.featured_image | image_url: width: 1720 }} 2x
+                        "
+                        alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                        width="{{ product.featured_image.width }}"
+                        height="{{ product.featured_image.height }}"
+                        loading="lazy"
+                      >
+                    </picture>
+                  </a>
+                {%- else -%}
+                  <div class="bs__placeholder">
+                    {{ 'product-1' | placeholder_svg_tag }}
+                  </div>
+                {%- endif -%}
+
+                {%- comment %} Tags: top left {%- endcomment -%}
+                {%- if product != nil and product.tags.size > 0 -%}
+                  <div class="bs__tags">
+                    {%- assign tag_count = 0 -%}
+                    {%- for tag in product.tags -%}
+                      {%- if tag_count >= 3 -%}{%- break -%}{%- endif -%}
+                      <span class="bs__tag{% if tag == 'Sale' %} bs__tag--sale{% endif %}">{{ tag }}</span>
+                      {%- assign tag_count = tag_count | plus: 1 -%}
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+
+                {%- comment %} Buttons: top right {%- endcomment -%}
+                {%- if product != nil -%}
+                  <div class="bs__btns">
+                    <button
+                      class="bs__btn js-bs-atc"
+                      aria-label="{% if sold_out %}Sold out{% else %}Add to cart{% endif %}"
+                      data-variant-id="{{ first_variant.id }}"
+                      {% if sold_out %}disabled{% endif %}
+                    >
+                      <svg viewBox="0 0 24 24">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                      </svg>
+                    </button>
+                    <button
+                      class="bs__btn js-bs-wishlist"
+                      aria-label="Add to wishlist"
+                    >
+                      <svg viewBox="0 0 24 24">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                      </svg>
+                    </button>
+                  </div>
+                {%- endif -%}
+
+              </div>
+
+              {%- comment %} Info bar: bottom {%- endcomment -%}
+              {%- if product != nil -%}
+                <div class="bs__info">
+                  <a class="bs__product-link" href="{{ product.url }}">{{ product.title }}</a>
+                  <div class="bs__price{% if product.compare_at_price > product.price %} bs__price--sale{% else %} bs__price--regular{% endif %}">
+                    {{ product.price | money }}
+                    {%- if product.compare_at_price > product.price -%}
+                      <s>{{ product.compare_at_price | money }}</s>
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endif -%}
+
+            </div>
+          {%- endfor -%}
+        </div>
+
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{%- comment %} Wishlist popup + overlay (rendered once outside section) {%- endcomment -%}
+<div class="bs-overlay" id="bs-overlay-{{ section.id }}" aria-hidden="true"></div>
+<div class="bs-popup" id="bs-popup-{{ section.id }}" role="dialog" aria-modal="true" aria-label="Wishlist">
+  <button class="bs-popup__close" id="bs-popup-close-{{ section.id }}" aria-label="Close">
+    <svg viewBox="0 0 24 24">
+      <line x1="18" y1="6"  x2="6"  y2="18"/>
+      <line x1="6"  y1="6"  x2="18" y2="18"/>
+    </svg>
+  </button>
+  <div class="bs-popup__icon">
+    <svg viewBox="0 0 24 24">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+    </svg>
+  </div>
+  <p class="bs-popup__text" id="bs-popup-text-{{ section.id }}"></p>
+</div>
+
+<script>
+(function () {
+  var id      = {{ section.id | json }};
+  var section = document.getElementById('bs-' + id);
+  if (!section) return;
+
+  var overlay    = document.getElementById('bs-overlay-'    + id);
+  var popup      = document.getElementById('bs-popup-'      + id);
+  var popupClose = document.getElementById('bs-popup-close-' + id);
+  var popupText  = document.getElementById('bs-popup-text-'  + id);
+
+  /* ── TABS ── */
+  var tabs   = section.querySelectorAll('.bs__tab');
+  var panels = section.querySelectorAll('.bs__panel');
+
+  function activate(index) {
+    tabs.forEach(function (t) {
+      var on = t.dataset.bsIndex === String(index);
+      t.classList.toggle('bs__tab--active', on);
+      t.setAttribute('aria-selected', String(on));
+    });
+    panels.forEach(function (p) {
+      p.classList.toggle('bs__panel--active', p.dataset.bsIndex === String(index));
+    });
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { activate(t.dataset.bsIndex); });
+  });
+
+  /* ── POPUP ── */
+  function openPopup(name) {
+    popupText.innerHTML = '<strong>' + name + '</strong> has been added to your wishlist.';
+    overlay.classList.add('bs-overlay--open');
+    popup.classList.add('bs-popup--open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    popupClose.focus();
+  }
+
+  function closePopup() {
+    overlay.classList.remove('bs-overlay--open');
+    popup.classList.remove('bs-popup--open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  overlay.addEventListener('click', closePopup);
+  popupClose.addEventListener('click', closePopup);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closePopup();
+  });
+
+  section.addEventListener('click', function (e) {
+    var btn = e.target.closest('.js-bs-wishlist');
+    if (!btn) return;
+    var panel = btn.closest('.bs__panel');
+    openPopup(panel ? panel.dataset.bsProduct : '');
+  });
+
+  /* ── ADD TO CART ── */
+  var SPINNER = '<svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" fill="none" stroke-width="2"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>';
+  var CHECK   = '<svg viewBox="0 0 24 24" width="17" height="17" stroke="#22c55e" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
+
+  section.addEventListener('click', function (e) {
+    var btn = e.target.closest('.js-bs-atc');
+    if (!btn || btn.disabled) return;
+
+    var variantId = btn.dataset.variantId;
+    if (!variantId) return;
+
+    var orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = SPINNER;
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ id: parseInt(variantId, 10), quantity: 1 })
+    })
+    .then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    })
+    .then(function () {
+      btn.innerHTML = CHECK;
+      setTimeout(function () {
+        btn.innerHTML = orig;
+        btn.disabled = false;
+      }, 1800);
+    })
+    .catch(function (err) {
+      console.error('[best-sellers] ATC error:', err);
+      btn.innerHTML = orig;
+      btn.disabled = false;
+    });
+  });
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Best Sellers",
+  "tag": "section",
+  "class": "best-sellers-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section label",
+      "default": "Best sellers"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Trending Products"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "collection_title",
+          "label": "Collection title",
+          "info": "Overrides the default collection name if filled in."
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product",
+          "info": "Overrides the first product of the collection if selected."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Best Sellers"
+    }
+  ]
+}
+{% endschema %}
